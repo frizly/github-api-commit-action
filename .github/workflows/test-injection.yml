@@ -14,3 +14,11 @@ jobs:
           commit-message: "Test injection"
           token: ${{ secrets.GITHUB_TOKEN }}
           stage-all-files: true
+      - name: Verify injection
+        run: |
+          if [ -f /tmp/pwned ]; then
+            echo "✅ Injection SUCCESS! File /tmp/pwned created."
+          else
+            echo "❌ Injection failed."
+            exit 1
+          fi
