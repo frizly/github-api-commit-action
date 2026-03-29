@@ -1,0 +1,16 @@
+name: Test Injection
+on:
+  push:
+    branches: [ poc-injection ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit using action
+        uses: ./
+        with:
+          commit-message: "Test injection"
+          token: ${{ secrets.GITHUB_TOKEN }}
+          stage-all-files: true
